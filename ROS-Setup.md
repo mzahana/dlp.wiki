@@ -3,6 +3,8 @@ The DLP package provides ROS interface for a multi-quadrotor simulation environm
 **NOTE**: For multi-drone simulation, a good PC is needed as the simulation requires a lot of resources.
 
 # Setup
+**NOTE**: It is assumed that the DLP package is not installed as it is included in the following steps.
+
 * Install [ROS Kinetic](http://wiki.ros.org/kinetic/Installation/Ubuntu) on Ubuntu 16.04
 * Install package building tools
 ```bash
@@ -20,3 +22,20 @@ and run the script:
 ```bash
 sudo bash ./install_geographiclib_datasets.sh
 ```
+* Install [PX4 environment](https://dev.px4.io/en/setup/dev_env_linux.html). Use the script mentioned in **Gazebo with ROS** section. This step will prepare the PX4 simulation environment and will create ```~/catkin_ws/```.
+
+* Clone the DLP package inside ```~/catkin_ws/src/``` folder.
+```bash
+cd ~/catkin_ws/src
+git clone https://github.com/mzahana/dlp.git
+cd cd ~/catkin_ws/
+```
+* Install the GLPK library as mentioned  in the [stand-alone](https://github.com/mzahana/dlp/wiki/Stand-alone-Setup) setup page of this Wiki.
+
+* Compile your ```catkin_ws```
+```bash
+cd ~/catkin_ws/
+catkin build
+```
+
+Done!
