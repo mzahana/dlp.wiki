@@ -22,7 +22,16 @@ and run the script:
 ```bash
 sudo bash ./install_geographiclib_datasets.sh
 ```
-* Install [PX4 environment](https://dev.px4.io/en/setup/dev_env_linux.html). Use the script mentioned in **Gazebo with ROS** section. This step will prepare the PX4 simulation environment and will create ```~/catkin_ws/```.
+* Install [PX4 environment](https://dev.px4.io/en/setup/dev_env_linux.html). Use the script mentioned in **Pixhawk/NuttX (and jMAVSim)** section. The script name is ```ubuntu_sim_nuttx.sh```. This step will prepare the PX4 simulation environment.
+
+* Create a ```catkin_ws``` for ROS development
+```bash
+cd ~
+mkdir -p ~/catkin_ws/src
+cd ~/catkin_ws
+catkin init
+wstool init src
+```
 
 * Clone the DLP package inside ```~/catkin_ws/src/``` folder.
 ```bash
@@ -36,6 +45,28 @@ cd cd ~/catkin_ws/
 ```bash
 cd ~/catkin_ws/
 catkin build
+``` 
+* make symbolic links of the ```PX4``` and ```mavlink_sitl_gazebo``` packages inside your ```catkin_ws```. Assuming that the PX4 firmware folder is located in ```~/src/Firmware```
+```bash
+# navigate to catkin_ws
+cd ~/catkin_ws/src
+# create symbolic link 
+ln -s ~/src/Firmware/ px4
+ln -s ~/src/Firmware/Tools/sitl_gazebo/ mavlink_sitl_gazebo
+
+# compile your workspace
+cd ~/catkin_ws
+catkin build
+```
+
+## Copying simulation files to PX4 ```Firmware``` folder
+* Copy ```~/catkin_ws/src/dlp/simulation_files/single_vehcile_spawn.launch``` to ```Firmware/launch/```
+* Copy all files in ```~/catkin_ws/src/dlp/simulation_files/ekf2/``` to ```Firmware/posix-configs/SITL/init/ekf2/```
+* test if the simulation works.
+open a terminal and execute
+```bash
+roslaunch dlp gazebo_and_px4_3vs3_medium_world.launch 
+```
 ```
 
 Done!
