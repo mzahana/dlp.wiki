@@ -1,9 +1,12 @@
 This page explains the setup procedure to use the DLP package as stand-alone C++ implementation. **This setup is also required for the ROS interface.**
 
 # Installation
-If you are going to use Pyhon version, you need to install GLPK, and CVXOPT toolboxes. Otherwise, only GLPK is required.
-GLPK is already included in this repo. To install it,
-```cd``` to ```glpk``` folder and run the folloing commands in sequence,
+First, clone this repository,
+```
+git clone https://github.com/mzahana/dlp.git
+```
+
+GLPK is already included in this repo. To install it, navigate to the dlp directory and run and run the following commands in order,
 ```
 ./configure
 make # to compile GLPK Libs
@@ -25,22 +28,18 @@ make # compile
 make check # running test files to check if GLPK runs OK!
 make install
 ```
-Then, try to  compile DLP test files again, following the below section.
+Then, try to  compile DLP test files by following the below instructions.
 
-To use the Python DLP class, you need to install CVXOPT. See [CVXOPT](http://cvxopt.org/install/index.html) documentaion for more info. The simplest way to install cvxopt is to run,
-```
-pip install cvxopt
-```
-However, you might need to install it from source, in case you get errors.
-
-# Using C++
-* make sure to install GLPK in the default paths
+# Testing files
+Test files are provided in C++ source files. It can be found in the ```src``` folder. After installing GLPK package that is included with this package, got to the ```dlp``` folder and
+* make sure to install GLPK in the default paths (following above instructions)
 * run the following inside DLP folder,
 ```
 make testDLP
 ./bin/testDLP
 ```
-* to clean,
+You should see some output that indicates that problem is solved.
+* to clean the test files,
 ```
 make clean
 ```
